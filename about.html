@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic page setup - ensures proper character encoding and mobile responsiveness -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Page title that appears in browser tabs -->
+    <title>TimeZone | About Us</title>
+    
+    <!-- Linking our main stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Main about section styling - centers content with padding */
+        .about-section {
+            padding: 64px 32px; /* Comfortable spacing around content */
+            max-width: 1200px; /* Limits width for better readability */
+            margin: 0 auto; /* Centers the container */
+            text-align: center; /* Centers text content */
+        }
+        
+        /* Section heading styling */
+        .about-section h2 {
+            font-size: 44px; /* Large, readable heading */
+            margin-bottom: 24px; /* Space below heading */
+            color: #021945; /* Brand blue color */
+        }
+        
+        /* Introductory paragraph styling */
+        .about-intro {
+            font-size: 17px; /* Comfortable reading size */
+            line-height: 1.7; /* Improves readability */
+            color: #333; /* Dark gray for text */
+            max-width: 800px; /* Prevents lines from being too long */
+            margin: 0 auto 48px auto; /* Centers and adds space below */
+        }
+        
+        /* Team container styling */
+        .team-info {
+            display: table; /* Using table*/
+            width: 100%; /* Full width */
+            margin-bottom: 64px; /* Space below team section */
+            border-spacing: 40px; /* Space between cells */
+            border-collapse: separate; /* Allows spacing between cells */
+        }
+        
+        /* Team row styling */
+        .team-row {
+            display: table-row; /* Table row layout */
+        }
+        
+        /* Team member card styling */
+        .team-card {
+            display: table-cell; /* Table cell layout */
+            background-color: white; /* Clean white background */
+            border-radius: 12px; /* Rounded corners */
+            padding: 40px 32px; /* Internal spacing */
+            box-shadow: 0 8px 16px rgba(2, 25, 69, 0.08); /* Subtle shadow */
+            text-align: center; /* Centers content */
+            vertical-align: top; /* Aligns cards to top */
+            width: 33%; /* Equal width for all cards */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effects */
+        }
+        
+        /* Team card hover effect */
+        .team-card:hover {
+            transform: translateY(-12px); /* Lifts card slightly */
+            box-shadow: 0 12px 24px rgba(2, 25, 69, 0.15); /* Stronger shadow */
+        }
+        
+        /* Team member photo styling */
+        .team-card img {
+            width: 140px; /* Fixed width */
+            height: 140px; /* Fixed height */
+            object-fit: cover; /* Ensures images fill space properly */
+            border-radius: 50%; /* Circular images */
+            margin-bottom: 24px; /* Space below image */
+            border: 4px solid #F5F5DC; /* Light beige border */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        }
+        
+        /* Team member name styling */
+        .team-card h4 {
+            font-size: 20px; /* Readable size */
+            margin: 8px 0; /* Proper spacing */
+            color: #021945; /* Brand blue color */
+        }
+        
+        /* Team member description styling */
+        .team-card p {
+            font-size: 16px; /* Comfortable reading size */
+            color: #333; /* Dark gray text */
+        }
+        
+        /* Modal styling for detailed view */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stays in place */
+            z-index: 1000; /* Appears above other content */
+            padding-top: 80px; /* Space from top */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto; /* Allows scrolling if needed */
+            background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent black */
+        }
+        
+        /* Modal content styling */
+        .modal-content {
+            margin: auto; /* Centers horizontally */
+            background: white; /* Clean white background */
+            padding: 20px; /* Internal spacing */
+            width: 90%; /* Responsive width */
+            max-width: 500px; /* Maximum width */
+            border-radius: 10px; /* Rounded corners */
+            position: relative; /* For positioning close button */
+            text-align: left; /* Left-aligned text */
+        }
+        
+        /* Modal image styling */
+        .modal-img {
+            width: 120px; /* Fixed width */
+            border-radius: 50%; /* Circular image */
+            margin-bottom: 15px; /* Space below image */
+        }
+        
+        /* Close button styling */
+        .close-btn {
+            color: #aaa; /* Light gray color */
+            position: absolute; /* Positions in top-right */
+            top: 10px;
+            right: 20px;
+            font-size: 28px; /* Large enough to click */
+            cursor: pointer; /* Shows it's clickable */
+        }
+        
+        /* Contact form section styling */
+        .form-section {
+            background-color: #F5F5DC; /* Light beige background */
+            padding: 40px; /* Comfortable internal spacing */
+            border-radius: 10px; /* Rounded corners */
+        }
+        
+        /* Form heading styling */
+        .form-section h3 {
+            text-align: center; /* Centers heading */
+            margin-bottom: 24px; /* Space below heading */
+            color: #021945; /* Brand blue color */
+            font-size: 28px; /* Readable size */
+        }
+        
+        /* Form layout styling */
+        form {
+            display: table; /* Using table layout */
+            width: 100%; /* Full width */
+            max-width: 500px; /* Maximum width */
+            margin: 0 auto; /* Centers the form */
+        }
+        
+        /* Input field styling */
+        form input,
+        form textarea {
+            padding: 12px; /* Comfortable internal spacing */
+            margin-bottom: 16px; /* Space between fields */
+            border: 1px solid #021945; /* Brand blue border */
+            border-radius: 6px; /* Slightly rounded corners */
+            font-family: inherit; /* Uses page font */
+            width: 100%; /* Full width */
+            box-sizing: border-box; /* Includes padding in width */
+        }
+        
+        /* Submit button styling */
+        form button {
+            background-color: #021945; /* Brand blue */
+            color: #F5F5DC; /* Light beige text */
+            padding: 14px; /* Comfortable internal spacing */
+            font-size: 16px; /* Readable size */
+            border: none; /* No border */
+            border-radius: 6px; /* Slightly rounded corners */
+            cursor: pointer; /* Shows it's clickable */
+            transition: all 0.3s ease; /* Smooth hover effect */
+            width: 100%; /* Full width */
+        }
+        
+        /* Button hover effect */
+        form button:hover {
+            background-color: #555; /* Darker shade on hover */
+            color: white; /* White text on hover */
+        }
+        
+        /* Footer styling */
+        .footer {
+            background: linear-gradient(to top, #0f0f0f, #1a1a1a); /* Dark gradient */
+            color: white; /* White text */
+            padding: 40px 20px; /* Comfortable spacing */
+            font-family: Arial, sans-serif; /* Standard font */
+        }
+        
+        /* Footer container styling */
+        .footer-container {
+            display: table; /* Using table layout */
+            width: 100%; /* Full width */
+            max-width: 1200px; /* Maximum width */
+            margin: 0 auto; /* Centers container */
+            border-spacing: 15px; /* Space between columns */
+            border-collapse: separate; /* Allows spacing between cells */
+        }
+        
+        /* Footer column styling */
+        .footer-section {
+            display: table-cell; /* Table cell layout */
+            vertical-align: top; /* Aligns content to top */
+            min-width: 200px; /* Minimum width before wrapping */
+            padding: 0 15px; /* Internal spacing */
+            box-sizing: border-box; /* Includes padding in width */
+        }
+        
+        /* Footer heading styling */
+        .footer-section h3 {
+            font-size: 18px; /* Readable size */
+            margin-bottom: 15px; /* Space below heading */
+        }
+        
+        /* Footer link list styling */
+        .footer-section ul {
+            list-style: none; /* No bullet points */
+            padding: 0; /* Removes default padding */
+        }
+        
+        /* Footer link styling */
+        .footer-section ul li a {
+            color: #ccc; /* Light gray */
+            text-decoration: none; /* No underline */
+            margin-bottom: 8px; /* Space between links */
+            display: block; /* Each link on its own line */
+            transition: color 0.3s ease; /* Smooth color change */
+        }
+        
+        /* Footer link hover effect */
+        .footer-section ul li a:hover {
+            color: white; /* White on hover */
+        }
+        
+        /* Payment icons container */
+        .payment-icons {
+            display: table; /* Using table layout */
+            width: 100%; /* Full width */
+        }
+        
+        /* Payment icon styling */
+        .payment-icons img {
+            height: 35px; /* Consistent size */
+            margin-right: 10px; /* Space between icons */
+            display: table-cell; /* Table cell layout */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Header -->
+    <header style="background-color: #021945; padding: 15px 20px; position: fixed; width: 100%; top: 0; z-index: 100;">
+        <div style="float: left;">
+            <span style="color: white; font-size: 24px; font-weight: bold;">TimeZone</span>
+        </div>
+        <nav class="main-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="product.html" class="nav-link">Products</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="research.html" class="nav-link">Research</a>
+    <a href="about.html" class="nav-link active">About</a>
+     </nav>
+        <div style="clear: both;"></div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="about-section">
+        <!-- Team Introduction Section -->
+        <h2>Meet Our Team</h2>
+        
+        <!-- Company Description -->
+        <p class="about-intro">
+            At TimeZone, we are more than just a retailer; we are a team of passionate horology enthusiasts dedicated to
+            bridging the gap between timeless craftsmanship and modern digital innovation. Our mission is to create a seamless
+            and inspiring experience for every watch lover. From curating the finest collections to building an intuitive
+            platform, every detail is driven by our shared commitment to excellence, quality, and our customers' journey in
+            finding the perfect timepiece.
+        </p>
+
+        <!-- Team Members Section -->
+        <div class="team-info">
+            <div class="team-row">
+                <!-- Team Member 1 -->
+                <div class="team-card" data-member="arina">
+                    <img src="assets/01.jpg" alt="Arina Puri" />
+                    <h4>Arina Puri</h4>
+                    <p><strong>Lead Developer</strong><br>The architect of our platform, turning complex requirements into a
+                      seamless user experience with clean, efficient code.</p>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="team-card" data-member="paurakh">
+                    <img src="assets/02.jpg" alt="Paurakh Basnet" />
+                    <h4>Paurakh Basnet</h4>
+                    <p><strong>Creative Director</strong><br>The visionary behind our brand's aesthetic, ensuring every visual
+                      element aligns with our standard of elegance and sophistication.</p>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="team-card" data-member="prasanna">
+                    <img src="assets/03.jpg" alt="Prasanna Singh Bhandari" />
+                    <h4>Prasanna Singh Bhandari</h4>
+                    <p><strong>UX & Strategy Lead</strong><br>The champion of our users, meticulously researching and designing
+                      intuitive interfaces that make watch discovery a true pleasure.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Member Modal -->
+        <div id="cvModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <img id="modalImg" class="modal-img" />
+                <h2 id="modalName"></h2>
+                <p><strong>Email:</strong> <span id="modalEmail"></span></p>
+                <p><strong>Phone:</strong> <span id="modalPhone"></span></p>
+
+                <h3>Personal Information</h3>
+                <p><strong>Gender:</strong> <span id="modalGender"></span></p>
+                <p><strong>Address:</strong> <span id="modalAddress"></span></p>
+
+                <h3>Profile</h3>
+                <p id="modalProfile"></p>
+
+                <h3>About Me</h3>
+                <p id="modalAbout"></p>
+
+                <h3>Education</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                    <thead>
+                        <tr style="background-color: #021945; color: white;">
+                            <th style="padding: 8px; border: 1px solid #ccc;">Degree</th>
+                            <th style="padding: 8px; border: 1px solid #ccc;">Institution</th>
+                            <th style="padding: 8px; border: 1px solid #ccc;">Year</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modalEducationTable"></tbody>
+                </table>
+
+                <h3>Work Experience</h3>
+                <ul id="modalExperience"></ul>
+
+                <h3>Skills</h3>
+                <ul id="modalSkills"></ul>
+
+                <h3>Languages</h3>
+                <ul id="modalLanguages"></ul>
+            </div>
+        </div>
+
+        <!-- Contact Form Section -->
+        <div class="form-section">
+            <h3>Contact Us / Subscribe</h3>
+            <form onsubmit="return checkMessage()">
+                <input type="text" placeholder="Your Name" required />
+                <input type="email" placeholder="Your Email" required />
+                <textarea id="message" placeholder="Message or Feedback" required></textarea>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+
+        <script>
+            // Form validation function
+            function checkMessage() {
+                const msg = document.getElementById("message").value.trim();
+                if (msg === "") {
+                    alert("Please enter a message.");
+                    return false;
+                }
+                alert("Thank you for your message!");
+                return true;
+            }
+        </script>
+    </main>
+
+<!-- Footer Section -->
+<footer style="background: linear-gradient(to top, #0f0f0f, #1a1a1a); color: #fff; padding: 40px 20px; font-family: Arial, sans-serif;">
+    <div style="max-width: 1200px; margin: 0 auto; overflow: hidden;">
+        <!-- Footer Column 1 - Quick Links -->
+        <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Quick Access</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px;"><a href="index.html" style="color: #ccc; text-decoration: none;">Home</a></li>
+                <li style="margin-bottom: 8px;"><a href="product.html" style="color: #ccc; text-decoration: none;">Products</a></li>
+                <li style="margin-bottom: 8px;"><a href="blog.html" style="color: #ccc; text-decoration: none;">Blog</a></li>
+                <li style="margin-bottom: 8px;"><a href="research.html" style="color: #ccc; text-decoration: none;">Research</a></li>
+            </ul>
+        </div>
+        
+        <!-- Footer Column 2 - Social Media -->
+        <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Follow Us</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px;"><a href="#" style="color: #ccc; text-decoration: none;">Facebook</a></li>
+                <li style="margin-bottom: 8px;"><a href="#" style="color: #ccc; text-decoration: none;">Instagram</a></li>
+                <li style="margin-bottom: 8px;"><a href="#" style="color: #ccc; text-decoration: none;">Twitter</a></li>
+            </ul>
+        </div>
+        
+        <!-- Footer Column 3 - Payment Methods -->
+        <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Payment Methods</h3>
+            <div>
+                <img src="assets\esewa-icon2.png" alt="eSewa" style="height: 35px; margin-right: 10px;">
+                <img src="assets\ime icon.png" alt="IME Pay" style="height: 35px; margin-right: 10px;">
+                <img src="assets\Khalti icon1.png" alt="Khalti" style="height: 35px;">
+            </div>
+        </div>
+        
+        <!-- Footer Column 4 - Contact Us -->
+        <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Contact Us</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px; color: #ccc;">Phone: 123456789</li>
+                <li style="margin-bottom: 8px; color: #ccc;">Email: timezone3@gmail.com</li>
+            </ul>
+        </div>
+        
+        <div style="clear: both;"></div>
+    </div>
+</footer>
+
+    <script>
+        // Team member data
+        const members = {
+            arina: {
+                name: "Arina Puri",
+                email: "NP01CP4A240056@islingtoncollege.edu.np",
+                phone: "9864289357",
+                gender: "Female",
+                address: "Kamal Pokhari, Dhobhidhara Marga, Kathmandu",
+                profile: "A passionate web developer dedicated to crafting seamless, user-centric websites.",
+                about: "I am a dedicated computing student with a keen interest in technology.",
+                education: [
+                    { degree: "BSc (Hons) Computing", institution: "Islington College, Kamalpokhari", year: "2025 - Present" },
+                    { degree: "High School", institution: "Depot Secondary, Dharan", year: "2022" }
+                ],
+                experience: ["Computer Operator - Saras Education Consultancy (2022 - 2024)"],
+                skills: ["HTML", "CSS", "JavaScript"],
+                languages: ["Nepali (Expert)", "English (Fluent)", "Hindi (Basic)"],
+                img: "assets/01.jpg"
+            },
+            paurakh: {
+                name: "Paurakh Basnet",
+                email: "NP01CP4A240247@islingtoncollege.edu.np",
+                phone: "9851314555",
+                gender: "Male",
+                address: "Maitidevi, Kathmandu",
+                profile: "An enthusiastic and detail-oriented web developer focused on building responsive, user-friendly websites",
+                about: "I am a motivated computing student with a strong passion for web development and emerging technologies.",
+                education: [
+                    { degree: "BSc (Hons) Computing", institution: "Islington College, Kamalpokhari", year: "2025 - Present" },
+                    { degree: "High School", institution: "Global College of Management, Mid-Baneshwor, Kathmandu", year: "2022" }
+                ],
+                experience: ["Proficient in HTML, CSS, JavaScript, Photoshop"],
+                skills: ["HTML", "CSS", "JavaScript", "Photoshop"],
+                languages: ["Nepali (Expert)", "English (Fluent)", "Hindi (Basic)"],
+                img: "assets/02.jpg"
+            },
+            prasanna: {
+                name: "Prasanna Singh Bhandari",
+                email: "Np01cp4a240042@islingtoncollege.edu.np",
+                phone: "9808120298",
+                gender: "Male",
+                address: "Satdobato, Lalitpur",
+                profile: "A thoughtful and creative UX strategist passionate about designing intuitive and impactful user experiences.",
+                about: "I am a curious and driven computing student with a strong interest in UX design.",
+                education: [
+                    { degree: "BSc (Hons) Computing", institution: "Islington College, Kamalpokhari", year: "2025 - Present" },
+                    { degree: "High School", institution: "Little Angels College", year: "2022" }
+                ],
+                experience: ["UX Intern - Digital Studio Nepal (2023 - 2024)"],
+                skills: ["UX Design", "Wireframing", "Figma", "HTML", "CSS"],
+                languages: ["Nepali (Expert)", "English (Fluent)", "Hindi (Basic)"],
+                img: "assets/03.jpg"
+            }
+        };
+
+        // Modal functionality
+        const modal = document.getElementById("cvModal");
+        const closeBtn = document.querySelector(".close-btn");
+
+        // Add click event to team cards
+        document.querySelectorAll(".team-card").forEach(card => {
+            card.addEventListener("click", () => {
+                const id = card.getAttribute("data-member");
+                const member = members[id];
+
+                if (member) {
+                    // Populate modal with member data
+                    document.getElementById("modalImg").src = member.img;
+                    document.getElementById("modalName").textContent = member.name;
+                    document.getElementById("modalEmail").textContent = member.email;
+                    document.getElementById("modalPhone").textContent = member.phone;
+                    document.getElementById("modalGender").textContent = member.gender;
+                    document.getElementById("modalAddress").textContent = member.address;
+                    document.getElementById("modalProfile").textContent = member.profile;
+                    document.getElementById("modalAbout").textContent = member.about;
+
+                    // Populate education table
+                    const eduTable = document.getElementById("modalEducationTable");
+                    eduTable.innerHTML = "";
+                    member.education.forEach(item => {
+                        const row = `<tr>
+                            <td style="padding: 8px; border: 1px solid #ccc;">${item.degree}</td>
+                            <td style="padding: 8px; border: 1px solid #ccc;">${item.institution}</td>
+                            <td style="padding: 8px; border: 1px solid #ccc;">${item.year}</td>
+                        </tr>`;
+                        eduTable.innerHTML += row;
+                    });
+
+                    // Populate experience list
+                    const expList = document.getElementById("modalExperience");
+                    expList.innerHTML = "";
+                    member.experience.forEach(item => {
+                        const li = document.createElement("li");
+                        li.textContent = item;
+                        expList.appendChild(li);
+                    });
+
+                    // Populate skills list
+                    const skillList = document.getElementById("modalSkills");
+                    skillList.innerHTML = "";
+                    member.skills.forEach(item => {
+                        const li = document.createElement("li");
+                        li.textContent = item;
+                        skillList.appendChild(li);
+                    });
+
+                    // Populate languages list
+                    const langList = document.getElementById("modalLanguages");
+                    langList.innerHTML = "";
+                    member.languages.forEach(item => {
+                        const li = document.createElement("li");
+                        li.textContent = item;
+                        langList.appendChild(li);
+                    });
+
+                    // Show modal
+                    modal.style.display = "block";
+                }
+            });
+        });
+
+        // Close modal when clicking close button
+        closeBtn.addEventListener("click", () => {
+            modal.style.display = "none";
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener("click", (e) => {
+            if (e.target == modal) {
+                modal.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

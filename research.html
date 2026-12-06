@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup - ensures proper character encoding and mobile responsiveness -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Page title that appears in browser tabs -->
+  <title>TimeZone | Research</title>
+  
+  <!-- Linking our main stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Main container styling - centers content with proper spacing */
+    .research-container {
+      padding: 48px 32px; /* Comfortable padding around content */
+      max-width: 1200px; /* Increased width for larger comparison boxes */
+      margin: auto; /* Centers the container */
+    }
+
+    /* Table styling for comparison sections */
+    table {
+      width: 100%; /* Full width of container */
+      border-collapse: collapse; /* Removes space between cells */
+      background-color: white; /* Clean white background */
+      margin-top: 32px; /* Space above each table */
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+      border-radius: 10px; /* Added rounded corners */
+      overflow: hidden; /* Ensures rounded corners work */
+    }
+
+    /* Consistent border styling for all table elements */
+    table, th, td {
+      border: 1px solid #021945; /* Brand blue border */
+    }
+
+    /* Cell padding and alignment */
+    th, td {
+      padding: 24px; /* padding for more spacious cells */
+      text-align: center; /* Center-aligned content */
+      width: 50%; /* Equal width for both columns */
+    }
+
+    /* Header row styling */
+    th {
+      background-color: #021945; /* Brand blue background */
+      color: #F5F5DC; /* Light beige text for contrast */
+      font-size: 20px; /* Slightly larger header text */
+      padding: 16px; /* Header padding */
+    }
+
+    /* Table content text size */
+    td {
+      font-size: 16px; /* Slightly larger font size */
+    }
+
+    /* Comparison section container */
+    .comparison-section {
+      text-align: center; /* Centers all content */
+      margin-bottom: 48px; /* Increased space between sections */
+    }
+
+    /* Section heading styling */
+    .comparison-section h5 {
+      margin: 20px 0 15px; /* Increased spacing around headings */
+      font-size: 20px; /* Larger heading size */
+    }
+
+    /* Image container - ensures proper alignment */
+    .image-container {
+      display: block; /* Takes full width */
+      margin: 15px auto; /* Increased margin for images */
+      text-align: center; /* Centers inline elements */
+    }
+
+    /* Image styling - responsive and consistent */
+    .comparison-image {
+      max-width: 95%; /* Larger images within cells */
+      height: auto; /* Maintains aspect ratio */
+      border: 1px solid #ddd; /* Light border */
+      margin: 0 auto; /* Centers horizontally */
+      display: block; /* Ensures margin auto works */
+      border-radius: 8px; /* Added rounded corners to images */
+    }
+
+    /* Reference link styling */
+    .reference-link {
+      display: inline-block; /* Allows margin */
+      margin-top: 15px; /* Increased space above link */
+      color: #021945; /* Brand blue */
+      font-weight: bold; /* Stands out */
+      text-decoration: none; /* No underline */
+      font-size: 16px; /* Larger link text */
+    }
+
+    /* Footer styling */
+    .footer {
+      background-color: #0f0f0f; /* Dark background */
+      color: white; /* Light text */
+      padding: 40px 20px; /* Comfortable spacing */
+      font-family: Arial, sans-serif; /* Standard font */
+    }
+
+    /* Footer content container */
+    .footer-container {
+      max-width: 1200px; /* Limits width */
+      margin: 0 auto; /* Centers container */
+      overflow: hidden; /* Contains floats */
+    }
+
+    /* Footer columns - simple 3-column layout */
+    .footer-column {
+      float: left; /* Creates columns */
+      width: 30%; /* Equal width */
+      padding: 0 15px; /* Internal spacing */
+      box-sizing: border-box; /* Includes padding in width */
+    }
+
+    /* Footer headings */
+    .footer-column h3 {
+      font-size: 18px; /* Readable size */
+      margin-bottom: 15px; /* Space below */
+    }
+
+    /* Footer link lists */
+    .footer-column ul {
+      list-style: none; /* No bullets */
+      padding: 0; /* Removes default padding */
+    }
+
+    /* Footer links */
+    .footer-column li {
+      margin-bottom: 8px; /* Space between links */
+    }
+
+    .footer-column a {
+      color: #ccc; /* Light gray */
+      text-decoration: none; /* No underline */
+    }
+
+    /* Payment icons - consistent sizing */
+    .payment-icons img {
+      height: 35px; /* Standard size */
+      margin-right: 10px; /* Space between icons */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation header  -->
+  <header style="background-color: #021945; padding: 15px 20px; position: fixed; width: 100%; top: 0; z-index: 100;">
+    <div style="float: left;">
+      <span style="color: white; font-size: 24px; font-weight: bold;">TimeZone</span>
+    </div>
+    <nav class="main-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="product.html" class="nav-link">Products</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="research.html" class="nav-link active">Research</a>
+    <a href="about.html" class="nav-link">About</a>
+     </nav>
+    <div style="clear: both;"></div>
+  </header>
+
+  <!-- Spacer to account for fixed header -->
+  <div style="padding-top: 80px;"></div>
+
+  <!-- Main page heading -->
+  <div style="text-align: center;">
+    <h1 style="color: black; margin-top: 20px;">RESEARCH</h1>
+  </div>
+
+  <!-- Main content container -->
+  <div class="research-container">
+    
+    <!-- Home Page Comparison Section -->
+    <div class="comparison-section">
+      <table>
+        <tr>
+          <th colspan="2">Home Page Design Comparison</th>
+        </tr>
+        <tr>
+          <td>
+            <h5>Our Home Page</h5>
+            <img src="assets/home.png" class="comparison-image" alt="Our Home Page Design">
+            <p>Clean layout focusing on watch collections with intuitive navigation</p>
+          </td>
+          <td>
+            <h5>Reference: Rolex</h5>
+            <img src="assets/home ref.png" class="comparison-image" alt="Rolex Home Page Reference">
+            <p>Chose Rolex for their elegant luxury aesthetic and full screen imagery</p>
+            <a href="https://www.rolex.com/en-us" class="reference-link">View Rolex Website</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Product Page Comparison Section -->
+    <div class="comparison-section">
+      <table>
+        <tr>
+          <th colspan="2">Product Page Design Comparison</th>
+        </tr>
+        <tr>
+          <td>
+            <h5>Our Product Page</h5>
+            <img src="assets/product.png" class="comparison-image" alt="Our Product Page Design">
+            <p>Simple grid layout showcasing watches with key details</p>
+          </td>
+          <td>
+            <h5>Reference: WatchBox</h5>
+            <img src="assets\product  ref.png" class="comparison-image" alt="WatchBox Product Page Reference">
+            <p>Selected WatchBox for their detailed product cards and hover effects</p>
+            <a href="https://www.watchboxco.com/" class="reference-link">View WatchBox Website</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Blog Page Comparison Section -->
+    <div class="comparison-section">
+      <table>
+        <tr>
+          <th colspan="2">Blog Page Design Comparison</th>
+        </tr>
+        <tr>
+          <td>
+            <h5>Our Blog Page</h5>
+            <img src="assets/blog.png" class="comparison-image" alt="Our Blog Page Design">
+            <p>Categorized articles about watch technology in a clean format</p>
+          </td>
+          <td>
+            <h5>Reference: A Blog to Watch</h5>
+            <img src="assets/blog ref.png" class="comparison-image" alt="Blog Reference">
+            <p>Modeled after their professional watch blog with clear typography and hierarchy</p>
+            <a href="https://www.ablogtowatch.com/" class="reference-link">View A Blog to Watch</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- About Us Page Comparison Section -->
+    <div class="comparison-section">
+      <table>
+        <tr>
+          <th colspan="2">About Us Page Design Comparison</th>
+        </tr>
+        <tr>
+          <td>
+            <h5>Our About Page</h5>
+            <img src="assets/about.png" class="comparison-image" alt="Our About Page Design">
+            <p>Team introduction with member profiles and company values</p>
+          </td>
+          <td>
+            <h5>Reference: European Watch</h5>
+            <img src="assets/about ref.png" class="comparison-image" alt="European Watch Reference">
+            <p>Admired their professional presentation of company history and expertise</p>
+            <a href="https://www.europeanwatch.com/" class="reference-link">View European Watch Website</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+  <!-- Research Page Comparison Section -->
+    <div class="comparison-section">
+      <table>
+        <tr>
+          <th colspan="2">Research Page Design Comparison</th>
+        </tr>
+        <tr>
+          <td>
+            <h5>Our Research Page</h5>
+            <img src="assets\research.png" class="comparison-image" alt="Our Research Page Design">
+            <p>Clean layout focusing the researched page design</p>
+          </td>
+          <td>
+            <h5>Reference: Rolex</h5>
+            <img src="assets\research ref.png" class="comparison-image" alt="Research Page Reference">
+            <p>Chose Hodinkee for their minimalistic and clean design </p>
+            <a href="https://www.hodinkee.com/magazine" class="reference-link">View Hodinkee Website</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+ <!-- Footer Section -->
+<footer style="background: linear-gradient(to top, #0f0f0f, #1a1a1a); color: #fff; padding: 40px 20px; font-family: Arial, sans-serif;">
+    <div style="max-width: 1200px; margin: 0 auto; overflow: hidden;">
+        <!-- Footer Column 1 - Quick Links -->
+        <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Quick Access</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px;"><a href="index.html" style="color: #ccc; text-decoration: none;">Home</a></li>
+                <li style="margin-bottom: 8px;"><a href="product.html" style="color: #ccc; text-decoration: none;">Products</a></li>
+                <li style="margin-bottom: 8px;"><a href="blog.html" style="color: #ccc; text-decoration: none;">Blog</a></li>
+                <li style="margin-bottom: 8px;"><a href="research.html" style="color: #ccc; text-decoration: none;">Research</a></li>
+            </ul>
+        </div>
+        
+        <!-- Footer Column 2 - Social Media -->
+        <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Follow Us</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px;"><a href="#" style="color: #ccc; text-decoration: none;">Facebook</a></li>
+                <li style="margin-bottom: 8px;"><a href="#" style="color: #ccc; text-decoration: none;">Instagram</a></li>
+                <li style="margin-bottom: 8px;"><a href="#" style="color: #ccc; text-decoration: none;">Twitter</a></li>
+            </ul>
+        </div>
+        
+        <!-- Footer Column 3 - Payment Methods -->
+        <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Payment Methods</h3>
+            <div>
+                <img src="assets\esewa-icon2.png" alt="eSewa" style="height: 35px; margin-right: 10px;">
+                <img src="assets\ime icon.png" alt="IME Pay" style="height: 35px; margin-right: 10px;">
+                <img src="assets\Khalti icon1.png" alt="Khalti" style="height: 35px;">
+            </div>
+        </div>
+        
+        <!-- Footer Column 4 - Contact Us -->
+        <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Contact Us</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px; color: #ccc;">Phone: 123456789</li>
+                <li style="margin-bottom: 8px; color: #ccc;">Email: timezone3@gmail.com</li>
+            </ul>
+        </div>
+        
+        <div style="clear: both;"></div>
+    </div>
+</footer>
+  <!-- JavaScript file link -->
+  <script src="js/script.js"></script>
+</body>
+</html>

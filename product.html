@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- BASIC PAGE SETUP -->
+    <meta charset="UTF-8"> <!-- Character encoding for proper text rendering -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive viewport settings -->
+    
+    <!-- PAGE TITLE (appears in browser tab) -->
+    <title>TimeZone | Products</title>
+    
+    <!-- EXTERNAL CSS LINK -->
+    <link rel="stylesheet" href="css/style.css"> <!-- Main stylesheet for shared styles -->
+    
+    <!-- INTERNAL CSS (specific to this page) -->
+    <style>
+        /* MAIN PRODUCT SECTION STYLING */
+        .product-section {
+            padding: 80px 20px 40px; /* Spacing */
+            max-width: 1200px; /* Maximum content width */
+            margin: 0 auto; /* Center the section horizontally */
+        }
+        
+        /* SECTION HEADING STYLE */
+        .section-heading {
+            text-align: center; /* Center-align the heading */
+            font-size: 32px; /* Large readable size */
+            color: #021945; /* Brand blue color */
+            margin-bottom: 30px; /* Space below heading */
+        }
+        
+        /* PRODUCT TABLE LAYOUT */
+        .product-table {
+            width: 100%; /* Full width container */
+            border-collapse: collapse; /* Remove default table spacing */
+            margin: 0 auto; /* Center the table */
+        }
+        
+        /* INDIVIDUAL PRODUCT CELL STYLING */
+        .product-cell {
+            width: 33.33%; /* 3 columns (33.33% width each) */
+            padding: 10px; /* Spacing around each product */
+            vertical-align: top; /* Align content to top */
+        }
+        
+        /* PRODUCT CARD STYLING */
+        .product-card {
+            background: white; /* White background */
+            border-radius: 8px; /* Rounded corners */
+            overflow: hidden; /* Keep content within borders */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Subtle shadow */
+        }
+        
+        /* HOVER EFFECT FOR PRODUCT CARDS */
+        .product-card:hover {
+            transform: translateY(-5px); /* Lift effect on hover */
+        }
+        
+        /* DISCOUNT BADGE STYLING */
+        .discount-badge {
+            position: absolute; /* Position over product image */
+            top: 10px; /* 10px from top */
+            left: 10px; /* 10px from left */
+            background-color: crimson; /* Red background */
+            color: white; /* White text */
+            padding: 3px 8px; /* Internal spacing */
+            font-size: 12px; /* Small readable size */
+            border-radius: 4px; /* Rounded corners */
+            font-weight: bold; /* Bold text */
+        }
+        
+        /* MODAL STYLING (popup for product details) */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            top: 0;
+            left: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            background-color: rgba(0,0,0,0.8); /* Semi-transparent black */
+            z-index: 1000; /* Appear above other content */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+        }
+        
+        /* MODAL CONTENT BOX */
+        .modal-content {
+            background: white; /* White background */
+            padding: 30px; /* Internal spacing */
+            border-radius: 10px; /* Rounded corners */
+            max-width: 600px; /* Maximum width */
+            width: 90%; /* Responsive width */
+            position: relative; /* For positioning close button */
+        }
+        
+        /* CLOSE BUTTON STYLING */
+        .close-btn {
+            position: absolute; /* Position in top-right */
+            top: 15px;
+            right: 15px;
+            font-size: 24px; /* Large clickable area */
+            cursor: pointer; /* Show pointer on hover */
+        }
+        
+        /* REVIEW SECTION STYLING */
+        .review-section {
+            margin-top: 20px; /* Space above reviews */
+            padding: 15px; /* Internal spacing */
+            background-color: #f9f9f9; /* Light gray background */
+            border-radius: 8px; /* Rounded corners */
+        }
+        
+        /* REVIEW SECTION HEADING */
+        .review-section h3 {
+            color: #021945; /* Brand blue color */
+            margin-bottom: 10px; /* Space below heading */
+        }
+        
+        /* STAR RATING STYLING */
+        .rating {
+            color: gold; /* Gold stars */
+            font-size: 20px; /* Visible star size */
+            margin-bottom: 10px; /* Space below rating */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- MAIN HEADER WITH NAVIGATION -->
+    <header style="background-color: #021945; padding: 15px 20px; position: fixed; width: 100%; top: 0; z-index: 100;">
+        <!-- LOGO SECTION -->
+        <div style="float: left;">
+            <span style="color: white; font-size: 24px; font-weight: bold;">TimeZone</span>
+        </div>
+        
+        <!-- MAIN NAVIGATION -->
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="product.html" class="nav-link active">Products</a> <!-- Active page highlighted -->
+            <a href="blog.html" class="nav-link">Blog</a>
+            <a href="research.html" class="nav-link">Research</a>
+            <a href="about.html" class="nav-link">About</a>
+        </nav>
+        
+        <!-- CLEAR FLOAT -->
+        <div style="clear: both;"></div>
+    </header>
+
+    <!-- PRODUCT LISTING SECTION -->
+    <section class="product-section">
+        <h2 class="section-heading">Our Watch Collection</h2>
+        
+        <!-- PRODUCT TABLE (using table layout) -->
+        <table class="product-table">
+            <tr>
+                <!-- PRODUCT 1 -->
+                <td class="product-cell">
+                    <div class="product-card" onclick="showProductDetails('Silver Chronograph', 'assets/watch1.jpg', '$239', '$299', 'Premium quartz movement, stainless steel case, water resistant up to 50m, sapphire crystal glass.')">
+                        <div style="position: relative;">
+                            <span class="discount-badge">-20%</span> <!-- Discount tag -->
+                            <img src="assets/watch1.jpg" alt="Silver Chronograph" style="width: 100%; height: 250px; object-fit: cover;">
+                        </div>
+                        <div style="padding: 15px;">
+                            <h3 style="font-size: 18px; margin: 5px 0;">Silver Chronograph</h3>
+                            <div class="rating">
+                                ★★★★☆ <span style="color: #333; font-size: 14px;"></span>
+                            </div>
+                            <p style="font-size: 14px; color: #666; margin: 5px 0 10px;">Premium quartz movement, stainless steel</p>
+                            <div style="font-size: 16px; color: #021945; font-weight: bold;">
+                                $239 <span style="text-decoration: line-through; color: #999; font-size: 14px;">$299</span>
+                            </div>
+                            <!-- ACTION BUTTONS -->
+                            <div style="display: table; width: 100%; margin-top: 15px;">
+                                <div style="display: table-cell; padding-right: 5px;">
+                                    <button onclick="event.stopPropagation(); alert('Added to cart!')" style="width: 100%; padding: 10px; background-color: #021945; color: white; border: none; border-radius: 5px; cursor: pointer;">Add to Cart</button>
+                                </div>
+                                <div style="display: table-cell; padding-left: 5px;">
+                                    <button onclick="event.stopPropagation(); showPurchaseAlert('Silver Chronograph')" style="width: 100%; padding: 10px; background-color: #F5F5DC; color: #021945; border: none; border-radius: 5px; cursor: pointer;">Buy Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                
+                <!-- PRODUCT 2 -->
+                <td class="product-cell">
+                    <div class="product-card" onclick="showProductDetails('Golden Heritage', 'assets/watch2.jpg', '$297', '$350', 'Automatic movement, gold-plated case, water resistant up to 30m, genuine leather strap.')">
+                        <div style="position: relative;">
+                            <span class="discount-badge">-15%</span>
+                            <img src="assets/watch2.jpg" alt="Golden Heritage" style="width: 100%; height: 250px; object-fit: cover;">
+                        </div>
+                        <div style="padding: 15px;">
+                            <h3 style="font-size: 18px; margin: 5px 0;">Golden Heritage</h3>
+                            <div class="rating">
+                                ★★★★☆ <span style="color: #333; font-size: 14px;"></span>
+                            </div>
+                            <p style="font-size: 14px; color: #666; margin: 5px 0 10px;">Automatic movement, gold-plated</p>
+                            <div style="font-size: 16px; color: #021945; font-weight: bold;">
+                                $297 <span style="text-decoration: line-through; color: #999; font-size: 14px;">$350</span>
+                            </div>
+                            <div style="display: table; width: 100%; margin-top: 15px;">
+                                <div style="display: table-cell; padding-right: 5px;">
+                                    <button onclick="event.stopPropagation(); alert('Added to cart!')" style="width: 100%; padding: 10px; background-color: #021945; color: white; border: none; border-radius: 5px; cursor: pointer;">Add to Cart</button>
+                                </div>
+                                <div style="display: table-cell; padding-left: 5px;">
+                                    <button onclick="event.stopPropagation(); showPurchaseAlert('Golden Heritage')" style="width: 100%; padding: 10px; background-color: #F5F5DC; color: #021945; border: none; border-radius: 5px; cursor: pointer;">Buy Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                
+                <!-- PRODUCT 3 -->
+                <td class="product-cell">
+                    <div class="product-card" onclick="showProductDetails('Classic Black', 'assets/watch3.jpg', '$199', '$249', 'Minimalist design, leather strap, water resistant up to 30m, perfect for everyday wear.')">
+                        <div style="position: relative;">
+                            <span class="discount-badge">-25%</span>
+                            <img src="assets/watch3.jpg" alt="Classic Black" style="width: 100%; height: 250px; object-fit: cover;">
+                        </div>
+                        <div style="padding: 15px;">
+                            <h3 style="font-size: 18px; margin: 5px 0;">Classic Black</h3>
+                            <div class="rating">
+                                ★★★★☆ <span style="color: #333; font-size: 14px;"></span>
+                            </div>
+                            <p style="font-size: 14px; color: #666; margin: 5px 0 10px;">Leather strap, minimalist design</p>
+                            <div style="font-size: 16px; color: #021945; font-weight: bold;">
+                                $199 <span style="text-decoration: line-through; color: #999; font-size: 14px;">$249</span>
+                            </div>
+                            <div style="display: table; width: 100%; margin-top: 15px;">
+                                <div style="display: table-cell; padding-right: 5px;">
+                                    <button onclick="event.stopPropagation(); alert('Added to cart!')" style="width: 100%; padding: 10px; background-color: #021945; color: white; border: none; border-radius: 5px; cursor: pointer;">Add to Cart</button>
+                                </div>
+                                <div style="display: table-cell; padding-left: 5px;">
+                                    <button onclick="event.stopPropagation(); showPurchaseAlert('Classic Black')" style="width: 100%; padding: 10px; background-color: #F5F5DC; color: #021945; border: none; border-radius: 5px; cursor: pointer;">Buy Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- PRODUCT DETAILS MODAL -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span> <!-- Close button -->
+            <div style="display: table; width: 100%;">
+                <div style="display: table-cell; vertical-align: top; padding-right: 20px;">
+                    <img id="modalImage" src="" alt="Product Image" style="width: 100%; max-height: 300px; object-fit: contain;">
+                </div>
+                <div style="display: table-cell; vertical-align: top;">
+                    <h2 id="modalTitle" style="font-size: 24px; color: #021945;"></h2>
+                    <div style="font-size: 20px; color: #021945; font-weight: bold; margin: 10px 0;">
+                        <span id="modalPrice"></span> 
+                        <span id="modalOriginal" style="text-decoration: line-through; color: #999; font-size: 16px;"></span>
+                    </div>
+                    <p id="modalDescription" style="font-size: 16px; line-height: 1.6;"></p>
+                    
+                    <!-- RATING DISPLAY -->
+                    <div class="rating">
+                        ★★★★☆ <span style="color: #333; font-size: 14px;">4.2/5 (128 reviews)</span>
+                    </div>
+                    
+                    <!-- ACTION BUTTONS IN MODAL -->
+                    <div style="display: table; width: 100%; margin-top: 20px;">
+                        <div style="display: table-cell; padding-right: 10px;">
+                            <button onclick="alert('Added to cart!')" style="width: 100%; padding: 12px; background-color: #021945; color: white; border: none; border-radius: 5px; cursor: pointer;">Add to Cart</button>
+                        </div>
+                        <div style="display: table-cell; padding-left: 10px;">
+                            <button onclick="showPurchaseAlert(document.getElementById('modalTitle').textContent)" style="width: 100%; padding: 12px; background-color: #F5F5DC; color: #021945; border: none; border-radius: 5px; cursor: pointer;">Buy Now</button>
+                        </div>
+                    </div>
+                    
+                    <!-- CUSTOMER REVIEWS SECTION -->
+                    <div class="review-section" style="background-color: #f9f9f9; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                        <h3 style="color: #021945; margin-bottom: 10px;">Customer Reviews</h3>
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-weight: bold;">Anmol</div>
+                            <div class="rating">★★★★★</div>
+                            <p>"Excellent watch! The build quality is amazing and it looks even better in person."</p>
+                        </div>
+                        <div>
+                            <div style="font-weight: bold;">Dipika</div>
+                            <div class="rating">★★★★☆</div>
+                            <p>"Beautiful design, but the strap took some time to break in. Overall very happy with my purchase."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER SECTION -->
+    <footer style="background: linear-gradient(to top, #0f0f0f, #1a1a1a); color: #fff; padding: 40px 20px; font-family: Arial, sans-serif;">
+        <div style="max-width: 1200px; margin: 0 auto; overflow: hidden;">
+            <!-- QUICK LINKS COLUMN -->
+            <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+                <h3 style="font-size: 18px; margin-bottom: 15px;">Quick Access</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 8px;"><a href="index.html" style="color: #ccc; text-decoration: none;">Home</a></li>
+                    <li style="margin-bottom: 8px;"><a href="product.html" style="color: #ccc; text-decoration: none;">Products</a></li>
+                    <li style="margin-bottom: 8px;"><a href="blog.html" style="color: #ccc; text-decoration: none;">Blog</a></li>
+                    <li style="margin-bottom: 8px;"><a href="research.html" style="color: #ccc; text-decoration: none;">Research</a></li>
+                </ul>
+            </div>
+            
+            <!-- SOCIAL MEDIA COLUMN -->
+            <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+                <h3 style="font-size: 18px; margin-bottom: 15px;">Follow Us</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 8px;"><a href="#" style="color: #ccc; text-decoration: none;">Facebook</a></li>
+                    <li style="margin-bottom: 8px;"><a href="#" style="color: #ccc; text-decoration: none;">Instagram</a></li>
+                    <li style="margin-bottom: 8px;"><a href="#" style="color: #ccc; text-decoration: none;">Twitter</a></li>
+                </ul>
+            </div>
+            
+            <!-- PAYMENT METHODS COLUMN -->
+            <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+                <h3 style="font-size: 18px; margin-bottom: 15px;">Payment Methods</h3>
+                <div>
+                    <img src="assets\esewa-icon2.png" alt="eSewa" style="height: 35px; margin-right: 10px;">
+                    <img src="assets\ime icon.png" alt="IME Pay" style="height: 35px; margin-right: 10px;">
+                    <img src="assets\Khalti icon1.png" alt="Khalti" style="height: 35px;">
+                </div>
+            </div>
+            
+            <!-- CONTACT US COLUMN -->
+            <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+                <h3 style="font-size: 18px; margin-bottom: 15px;">Contact Us</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 8px; color: #ccc;">Phone: 123456789</li>
+                    <li style="margin-bottom: 8px; color: #ccc;">Email: timezone3@gmail.com</li>
+                </ul>
+            </div>
+            
+            <div style="clear: both;"></div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FUNCTIONS -->
+    <script>
+        // SHOW PRODUCT DETAILS IN MODAL
+        function showProductDetails(name, image, price, originalPrice, description) {
+            // Set modal content with product details
+            document.getElementById('modalTitle').textContent = name;
+            document.getElementById('modalImage').src = image;
+            document.getElementById('modalPrice').textContent = price;
+            document.getElementById('modalOriginal').textContent = originalPrice;
+            document.getElementById('modalDescription').textContent = description;
+            
+            // Display the modal
+            document.getElementById('productModal').style.display = 'flex';
+        }
+        
+        // CLOSE THE MODAL
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+        
+        // SHOW PURCHASE ALERT
+        function showPurchaseAlert(productName) {
+            alert(`Thank you for purchasing ${productName}! Your order has been placed.`);
+        }
+        
+        // CLOSE MODAL WHEN CLICKING OUTSIDE
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

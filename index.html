@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic setup for the webpage - character set, viewport settings, and SEO meta tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TimeZone - Luxury watches with timeless craftsmanship">
+    <meta name="keywords" content="watches, luxury timepieces, e-commerce">
+    <meta name="author" content="TimeZone Team">
+    <title>TimeZone | Home</title>
+    
+    <!-- Linking our external stylesheet for shared styles across pages -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Internal CSS specific to this home page -->
+    <style>
+        /* Main hero section with video background */
+        .hero {
+            position: relative;
+            height: 500px;
+            text-align: center;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        /* Video element styling - covers entire hero section */
+        #hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        
+        /* Semi-transparent overlay to make text readable over video */
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(2, 25, 69, 0.55);
+            z-index: 2;
+        }
+        
+        /* Container for the hero text content */
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 750px;
+            margin: 0 auto;
+            padding-top: 150px;
+            color: white;
+        }
+        
+        /* Styling for the main heading in hero section - original color scheme */
+        .hero-content h1 {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            color: #F5F5DC; /* Original beige color */
+        }
+        
+        /* Paragraph text styling in hero section */
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.7);
+            color: #F5F5DC; /* Original beige color */
+        }
+        
+        /* Featured products section container */
+        .featured {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Heading for featured products section */
+        .featured h2 {
+            text-align: center;
+            font-size: 32px;
+            color: #021945;
+            margin-bottom: 30px;
+        }
+        
+        /* Container for product cards - using table layout */
+        .product-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+        
+        /* Individual product cell styling */
+        .product-cell {
+            width: 33.33%;
+            padding: 10px;
+            vertical-align: top;
+        }
+        
+        /* Product card styling */
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        /* Hover effect for product cards */
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Newsletter subscription section */
+        .subscribe-section {
+            padding: 40px 20px;
+            background-color: #021945;
+            text-align: center;
+            color: white;
+        }
+        
+        /* Form styling for newsletter */
+        .subscribe-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* Input field styling */
+        .subscribe-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #F5F5DC;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        /* Button styling */
+        .subscribe-form button {
+            background-color: #F5F5DC;
+            color: #021945;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        
+        /* Button hover state */
+        .subscribe-form button:hover {
+            background-color: #bfae7d;
+        }
+        
+        /* Error message styling */
+        .error {
+            color: #ff9999;
+            font-size: 14px;
+            display: none;
+            margin-top: 5px;
+        }
+        
+        /* Page overview section styling */
+        .page-overview {
+            background-color: #f8f9fa;
+            padding: 40px 20px;
+        }
+        
+        /* Overview heading style */
+        .overview-heading {
+            text-align: center;
+            font-size: 32px;
+            color: #021945;
+            margin-bottom: 30px;
+        }
+        
+        /* Overview item container */
+        .overview-item {
+            width: 100%;
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* Overview image styling */
+        .overview-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        /* Overview content container */
+        .overview-content {
+            padding: 20px;
+        }
+        
+        /* Overview title styling */
+        .overview-title {
+            color: #021945;
+            margin-top: 0;
+            font-size: 24px;
+        }
+        
+        /* Overview link styling */
+        .overview-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #021945;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        /* Overview link hover effect */
+        .overview-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main header with navigation using inline styles -->
+    <header style="background-color: #021945; padding: 15px 20px; position: fixed; width: 100%; top: 0; z-index: 100;">
+        <div style="float: left;">
+            <span style="color: white; font-size: 24px; font-weight: bold;">TimeZone</span>
+        </div>
+        <nav class="main-nav">
+    <a href="index.html" class="nav-link active">Home</a>
+    <a href="product.html" class="nav-link">Products</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="research.html" class="nav-link">Research</a>
+    <a href="about.html" class="nav-link">About</a>
+    </nav>
+        <div style="clear: both;"></div>
+    </header>
+
+    <!-- Hero section with video background -->
+    <section class="hero">
+        <!-- Background video that autoplays and loops -->
+        <video autoplay muted loop playsinline id="hero-video">
+            <source src="assets/stock.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay"></div>
+        <div class="hero-content">
+            <h1>Precision Meets Elegance</h1>
+            <p>Discover timeless craftsmanship fused with modern innovation — explore our exclusive collection of luxury timepieces.</p>
+            <!-- Button linking to products page -->
+            <button onclick="window.location.href='product.html'" style="background-color: #F5F5DC; color: #021945; padding: 12px 30px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;">View Products</button>
+        </div>
+    </section>
+
+    <!-- Featured products section -->
+    <section class="featured">
+        <h2>Featured Collection</h2>
+        <!-- Using table layout for products -->
+        <table class="product-table">
+            <tr>
+                <!-- Product 1 -->
+                <td class="product-cell">
+                    <div class="product-card">
+                        <img src="assets/watch1.jpg" alt="Silver Chronograph Watch" style="width: 100%; height: 250px; object-fit: cover;">
+                        <div style="padding: 15px;">
+                            <h3 style="font-size: 18px; margin: 5px 0;">Silver Chronograph</h3>
+                            <p style="font-size: 16px; color: #021945; font-weight: bold;">
+                                $239 <span style="text-decoration: line-through; color: #666; font-size: 14px;">$299</span>
+                            </p>
+                        </div>
+                    </div>
+                </td>
+                
+                <!-- Product 2 -->
+                <td class="product-cell">
+                    <div class="product-card">
+                        <img src="assets/watch2.jpg" alt="Golden Heritage Watch" style="width: 100%; height: 250px; object-fit: cover;">
+                        <div style="padding: 15px;">
+                            <h3 style="font-size: 18px; margin: 5px 0;">Golden Heritage</h3>
+                            <p style="font-size: 16px; color: #021945; font-weight: bold;">
+                                $297 <span style="text-decoration: line-through; color: #666; font-size: 14px;">$350</span>
+                            </p>
+                        </div>
+                    </div>
+                </td>
+                
+                <!-- Product 3 -->
+                <td class="product-cell">
+                    <div class="product-card">
+                        <img src="assets/watch3.jpg" alt="Classic Black Watch" style="width: 100%; height: 250px; object-fit: cover;">
+                        <div style="padding: 15px;">
+                            <h3 style="font-size: 18px; margin: 5px 0;">Classic Black</h3>
+                            <p style="font-size: 16px; color: #021945; font-weight: bold;">
+                                $199 <span style="text-decoration: line-through; color: #666; font-size: 14px;">$249</span>
+                            </p>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Page overview section - one image per row horizontally -->
+    <section class="page-overview">
+        <h2 class="overview-heading">Explore TimeZone</h2>
+        
+        <!-- Products page overview -->
+        <div class="overview-item">
+            <img src="assets\watch3.jpg" alt="Our Products" class="overview-image">
+            <div class="overview-content">
+                <h3 class="overview-title">Our Products</h3>
+                <p>Browse our exciting collection of luxury watches, from classic designs to modern smartwatches.</p>
+                <a href="product.html" class="overview-link">View Collection →</a>
+            </div>
+        </div>
+        
+        <!-- Blog page overview -->
+        <div class="overview-item">
+            <img src="assets\blog positive.jpg" alt="Watch Blog" class="overview-image">
+            <div class="overview-content">
+                <h3 class="overview-title">Watch Blog</h3>
+                <p>Read about the latest in watch technology, industry trends, and the fascinating world of horology.</p>
+                <a href="blog.html" class="overview-link">Read Articles →</a>
+            </div>
+        </div>
+        
+        <!-- Research page overview -->
+        <div class="overview-item">
+            <img src="assets\research ref.png" alt="Our Research" class="overview-image">
+            <div class="overview-content">
+                <h3 class="overview-title">Our Research</h3>
+                <p>See how we compare to other watch retailers and what makes TimeZone unique in the market.</p>
+                <a href="research.html" class="overview-link">Learn More →</a>
+            </div>
+        </div>
+        
+        <!-- About page overview -->
+        <div class="overview-item">
+            <img src="assets\hov about.png" alt="About Us" class="overview-image">
+            <div class="overview-content">
+                <h3 class="overview-title">About Us</h3>
+                <p>Meet the passionate team behind TimeZone and learn about our commitment to quality and service. Discover our story.</p>
+                <a href="about.html" class="overview-link">Our Story →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter subscription section -->
+    <section class="subscribe-section">
+        <h2>Stay Updated</h2>
+        <form id="subscribe-form" class="subscribe-form" onsubmit="return validateSubscriptionForm(event)">
+            <div>
+                <input type="email" id="email" placeholder="Enter your email" required>
+                <p id="email-error" class="error">Please enter a valid email address.</p>
+            </div>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+<!-- Footer Section -->
+<footer style="background: linear-gradient(to top, #0f0f0f, #1a1a1a); color: #fff; padding: 40px 20px; font-family: Arial, sans-serif;">
+    <div style="max-width: 1200px; margin: 0 auto; overflow: hidden;">
+        <!-- Footer Column 1 - Quick Links -->
+        <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Quick Access</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px;"><a href="index.html" style="color: #ccc; text-decoration: none;">Home</a></li>
+                <li style="margin-bottom: 8px;"><a href="product.html" style="color: #ccc; text-decoration: none;">Products</a></li>
+                <li style="margin-bottom: 8px;"><a href="blog.html" style="color: #ccc; text-decoration: none;">Blog</a></li>
+                <li style="margin-bottom: 8px;"><a href="research.html" style="color: #ccc; text-decoration: none;">Research</a></li>
+            </ul>
+        </div>
+        
+        <!-- Footer Column 2 - Social Media -->
+        <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Follow Us</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px;"><a href="#" style="color: #ccc; text-decoration: none;">Facebook</a></li>
+                <li style="margin-bottom: 8px;"><a href="#" style="color: #ccc; text-decoration: none;">Instagram</a></li>
+                <li style="margin-bottom: 8px;"><a href="#" style="color: #ccc; text-decoration: none;">Twitter</a></li>
+            </ul>
+        </div>
+        
+        <!-- Footer Column 3 - Payment Methods -->
+        <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Payment Methods</h3>
+            <div>
+                <img src="assets\esewa-icon2.png" alt="eSewa" style="height: 35px; margin-right: 10px;">
+                <img src="assets\ime icon.png" alt="IME Pay" style="height: 35px; margin-right: 10px;">
+                <img src="assets\Khalti icon1.png" alt="Khalti" style="height: 35px;">
+            </div>
+        </div>
+        
+        <!-- Footer Column 4 - Contact Us -->
+        <div style="float: left; width: 25%; padding: 0 15px; box-sizing: border-box;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Contact Us</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px; color: #ccc;">Phone: 123456789</li>
+                <li style="margin-bottom: 8px; color: #ccc;">Email: timezone3@gmail.com</li>
+            </ul>
+        </div>
+        
+        <div style="clear: both;"></div>
+    </div>
+</footer>
+
+    <!-- Linking our external JavaScript file -->
+    <script src="js/script.js"></script>
+</body>
+</html>
